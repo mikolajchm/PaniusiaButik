@@ -1,0 +1,47 @@
+<div class="container mx-auto bg-white p-8 rounded-lg shadow-lg">
+  <h1 class="text-4xl font-serif font-bold mb-8 border-b pb-4">Historia Zamówień</h1>
+
+  @if (orders().length > 0) {
+    <div class="space-y-6">
+      @for (order of orders(); track order.id) {
+        <div class="border rounded-lg p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h2 class="text-xl font-semibold">Zamówienie #{{ order.id }}</h2>
+              <p class="text-gray-500">Data: {{ order.date | date:'longDate' }}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-lg font-bold">Suma: {{ order.total | currency:'PLN' }}</p>
+              <span class="px-3 py-1 text-sm rounded-full"
+                    [class]="order.status === 'Złożone' ? 'bg-blue-100 text-blue-800' :
+                              order.status === 'Wysłane' ? 'bg-yellow-100 text-yellow-800' :
+                              'bg-green-100 text-green-800'">
+                {{ order.status }}
+              </span>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2">Produkty:</h3>
+            @for (item of order.items; track item.product.id) {
+              <div class="flex items-center gap-4 py-2 border-t">
+                <img [src]="item.product.imageUrl" [alt]="item.product.name" class="w-16 h-20 object-cover rounded">
+                <div>
+                  <p>{{ item.product.name }}</p>
+                  <p class="text-sm text-gray-500">Ilość: {{ item.quantity }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="text-center py-16">
+      <h2 class="text-2xl font-semibold mb-4">Nie masz jeszcze żadnych zamówień.</h2>
+      <p class="text-gray-500 mb-8">Zrób zakupy, aby zobaczyć swoje zamówienia.</p>
+      <a routerLink="/" class="bg-primary text-white py-3 px-8 rounded-md hover:bg-gray-700 transition-colors">
+        Wróć do sklepu
+      </a>
+    </div>
+  }
+</div>

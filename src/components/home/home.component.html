@@ -1,0 +1,37 @@
+<div class="space-y-16">
+  <!-- Hero Section -->
+  <div class="relative bg-cover bg-center rounded-lg shadow-lg" style="background-image: url('https://picsum.photos/seed/hero/1200/500'); height: 500px;">
+    <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex flex-col items-center justify-center text-center text-white p-4">
+      <h1 class="text-5xl md:text-6xl font-serif font-bold mb-4">Odkryj Swój Styl</h1>
+      <p class="text-lg md:text-xl mb-8 max-w-2xl">Najnowsze trendy i ponadczasowa klasyka w jednym miejscu. Znajdź coś dla siebie w ButikPaniusia.</p>
+      <a routerLink="/category/Nowości" class="bg-accent text-primary font-bold py-3 px-8 rounded-full hover:bg-yellow-500 transition-all duration-300 transform hover:scale-105">
+        Zobacz Nowości
+      </a>
+    </div>
+  </div>
+
+  <!-- Category Links -->
+  <div class="text-center">
+    <h2 class="text-3xl font-serif font-bold mb-8">Nasze Kolekcje</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <a routerLink="/category/Kobiety" class="relative group block rounded-lg overflow-hidden shadow-lg">
+        <img src="src/assets/images/kobieta1.jpg" alt="Kobiety" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+          <h3 class="text-white text-3xl font-serif font-bold">Kobiety</h3>
+        </div>
+      </a>
+      <a routerLink="/category/Mężczyźni" class="relative group block rounded-lg overflow-hidden shadow-lg">
+        <img src="src/assets/images/mezczyzna1.jpg" alt="Mężczyźni" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+          <h3 class="text-white text-3xl font-serif font-bold">Mężczyźni</h3>
+        </div>
+      </a>
+      <a routerLink="/category/Dzieci" class="relative group block rounded-lg overflow-hidden shadow-lg">
+        <img src="src/assets/images/dziecko1.jpg" alt="Dzieci" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+          <h3 class="text-white text-3xl font-serif font-bold">Dzieci</h3>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>

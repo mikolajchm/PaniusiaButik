@@ -1,0 +1,29 @@
+<div class="container mx-auto">
+  <h1 class="text-4xl font-serif font-bold mb-8 text-center">{{ category() }}</h1>
+  
+  @if (products().length > 0) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+      @for (product of products(); track product.id) {
+        <div class="bg-white rounded-lg shadow-md overflow-hidden group flex flex-col">
+          <div class="relative overflow-hidden">
+            <img [src]="product.imageUrl" [alt]="product.name" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-500 ease-in-out">
+          </div>
+          <div class="p-4 flex flex-col flex-grow">
+            <h3 class="text-lg font-semibold text-primary mb-2 flex-grow">{{ product.name }}</h3>
+            <p class="text-xl font-bold text-accent mb-4">{{ product.price | currency:'PLN' }}</p>
+            <button (click)="addToCart(product)" class="w-full mt-auto bg-primary text-white py-2 px-4 rounded-md hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-opacity-50">
+              Dodaj do koszyka
+            </button>
+            @if(notification()?.productId === product.id) {
+              <div class="text-center text-green-600 font-semibold mt-2">
+                {{ notification()?.message }}
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="text-center text-gray-500 text-lg mt-12">Brak produktów w tej kategorii.</p>
+  }
+</div>

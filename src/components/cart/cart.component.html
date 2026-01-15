@@ -1,0 +1,66 @@
+<div class="container mx-auto bg-white p-8 rounded-lg shadow-lg">
+  <h1 class="text-4xl font-serif font-bold mb-8 border-b pb-4">Twój Koszyk</h1>
+
+  @if (cartService.totalItems() > 0) {
+    <div class="flex flex-col lg:flex-row gap-12">
+      <!-- Cart Items -->
+      <div class="flex-grow">
+        @for (item of cartService.cartItems(); track item.product.id) {
+          <div class="flex items-center gap-6 border-b py-4">
+            <img [src]="item.product.imageUrl" [alt]="item.product.name" class="w-24 h-32 object-cover rounded-md">
+            <div class="flex-grow">
+              <h3 class="text-lg font-semibold">{{ item.product.name }}</h3>
+              <p class="text-gray-500">{{ item.product.price | currency:'PLN' }}</p>
+            </div>
+            <div class="flex items-center gap-4">
+              <input type="number" [value]="item.quantity" (change)="updateQuantity(item.product.id, $event)" 
+                     min="1" class="w-16 text-center border rounded-md p-1">
+              <button (click)="removeFromCart(item.product.id)" class="text-red-500 hover:text-red-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+            <p class="text-lg font-bold w-24 text-right">{{ (item.product.price * item.quantity) | currency:'PLN' }}</p>
+          </div>
+        }
+      </div>
+      <!-- Summary -->
+      <div class="lg:w-1/3">
+        <div class="bg-secondary p-6 rounded-lg">
+          <h2 class="text-2xl font-semibold mb-4 border-b pb-2">Podsumowanie</h2>
+          <div class="flex justify-between mb-2">
+            <span>Suma częściowa:</span>
+            <span>{{ cartService.totalPrice() | currency:'PLN' }}</span>
+          </div>
+          <div class="flex justify-between mb-4">
+            <span>Dostawa:</span>
+            <span>Darmowa</span>
+          </div>
+          <div class="flex justify-between font-bold text-xl border-t pt-4">
+            <span>Łącznie:</span>
+            <span>{{ cartService.totalPrice() | currency:'PLN' }}</span>
+          </div>
+          <button (click)="checkout()" class="w-full mt-6 bg-accent text-primary font-bold py-3 px-6 rounded-md hover:bg-yellow-500 transition-all duration-300">
+            Przejdź do kasy
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="text-center py-16">
+      <h2 class="text-2xl font-semibold mb-4">Twój koszyk jest pusty.</h2>
+      <p class="text-gray-500 mb-8">Dodaj produkty, aby kontynuować zakupy.</p>
+      <a routerLink="/" class="bg-primary text-white py-3 px-8 rounded-md hover:bg-gray-700 transition-colors">
+        Wróć do sklepu
+      </a>
+    </div>
+  }
+
+  @if (checkoutMessage()) {
+    <div class="fixed bottom-5 right-5 bg-green-500 text-white p-4 rounded-lg shadow-lg animate-bounce">
+        {{ checkoutMessage() }}
+    </div>
+  }
+
+</div>
